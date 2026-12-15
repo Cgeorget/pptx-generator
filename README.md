@@ -22,11 +22,23 @@ pip install -e ".[dev]"
 
 ## Configuration (Azure OpenAI)
 
+Créez un fichier `.env` à la racine du projet (chargé automatiquement, espaces et guillemets acceptés) :
+
+```dotenv
+AZURE_OPENAI_ENDPOINT = "https://<votre-resource>.openai.azure.com"
+AZURE_OPENAI_API_KEY = "<cle>"
+AZURE_OPENAI_DEPLOYMENT = "<nom-du-deploiement>"
+```
+
+Ou variables d'environnement classiques :
+
 ```bash
 export AZURE_OPENAI_ENDPOINT="https://<votre-resource>.openai.azure.com"
 export AZURE_OPENAI_API_KEY="<cle>"
 export AZURE_OPENAI_DEPLOYMENT="<nom-du-deploiement>"
 ```
+
+`.env` est dans le `.gitignore` : ne commitez jamais vos clés.
 
 ## Utilisation
 

@@ -1,6 +1,8 @@
 import os
 from dataclasses import dataclass
 
+from dotenv import load_dotenv
+
 
 @dataclass
 class AzureConfig:
@@ -11,6 +13,7 @@ class AzureConfig:
 
 
 def load_azure_config() -> AzureConfig:
+    load_dotenv()
     endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
     api_key = os.environ.get("AZURE_OPENAI_API_KEY", "")
     deployment = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "")
