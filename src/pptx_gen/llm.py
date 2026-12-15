@@ -52,15 +52,26 @@ def generate_deck_json(config: AzureConfig, prompt: str, documents: list[tuple[s
         api_version=config.api_version,
     )
     user_prompt = build_user_prompt(prompt, documents, images)
-    response = client.chat.completions.create(
-        model=config.deployment,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
-        response_format={"type": "json_object"},
-        temperature=0.4,
-    )
+    try:
+        response = client.chat.completions.create(
+            model=config.deployment,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_prompt},
+            ],
+            response_format={"type": "json_object"},
+            temperature=0.4,
+        )
+    except Exception as exc:
+        raise SystemExit(
+            f"Connexion au LLM Azure impossible.\n"
+            f"Endpoint utilise : {config.endpoint}\n"
+            f"Deploiement : {config.deployment}\n"
+            f"Verifiez AZURE_OPENAI_ENDPOINT dans votre .env (pas de '<...>' ou d'espace parasite), "
+            f"et si vous passez par un proxy entreprise, que le domaine *.openai.azure.com est autorise "
+            f"(variables HTTP_PROXY/HTTPS_PROXY, ou NO_PROXY).\n"
+            f"Erreur d'origine : {type(exc).__name__}: {exc}"
+        ) from exc
     content = response.choices[0].message.content
     json.loads(content)
     return content
