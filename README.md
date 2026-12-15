@@ -8,10 +8,16 @@ Génère une présentation PowerPoint à partir d'un prompt utilisateur, du temp
 2. Le LLM Azure reçoit le prompt + le contexte et renvoie un **JSON structuré** : slides de type `title`, `agenda`, `section`, `content`, `table`, `diagram`, `image`.
 3. Le JSON est appliqué sur les layouts nommés du template (`TPL_LAYOUT_FIRST_PAGE`, `TPL_LAYOUT_TOC`, `TPL_LAYOUT_SECTION`, `TPL_LAYOUT_CONTENT`, `TPL_LAYOUT_CONTENT_WITH_TABLE`, `TPL_LAYOUT_CONTENT_WITH_IMAGE`) en remplissant les placeholders `TPL_*`. Les tableaux et diagrammes sont des objets PowerPoint **natifs** (aucune image générée par le LLM).
 
-## Installation
+## Installation (avec uv, recommandé)
 
 ```bash
-pip install -e .
+uv sync --extra dev
+```
+
+Alternative avec pip :
+
+```bash
+pip install -e ".[dev]"
 ```
 
 ## Configuration (Azure OpenAI)
@@ -25,14 +31,16 @@ export AZURE_OPENAI_DEPLOYMENT="<nom-du-deploiement>"
 ## Utilisation
 
 ```bash
-pptx-gen --prompt "Présentation sur la transition énergétique" \
+uv run pptx-gen --prompt "Présentation sur la transition énergétique" \
          --documents rapport.pdf notes.docx data.xlsx \
          --template template_fr.pptx \
          --output sortie.pptx
 ```
 
+(ou `pptx-gen ...` directement si l'environnement virtuel est activé)
+
 ## Tests
 
 ```bash
-pip install -e ".[dev]" && pytest
+uv run pytest
 ```
