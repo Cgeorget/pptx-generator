@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pptx-gen"
+version = "0.1.0"
+description = "Genere des presentations PowerPoint a partir d'un prompt LLM et de documents de contexte"
+requires-python = ">=3.10"
+dependencies = [
+  "python-pptx>=0.6.23",
+  "openai>=1.30.0",
+  "PyMuPDF>=1.24.0",
+  "python-docx>=1.1.0",
+  "openpyxl>=3.1.0",
+  "python-dotenv>=1.2.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+pptx-gen = "pptx_gen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
